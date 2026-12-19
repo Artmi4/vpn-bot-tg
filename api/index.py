@@ -1,8 +1,9 @@
+from http.server import BaseHTTPRequestHandler
 import json, os, socket, time, urllib.parse
 import concurrent.futures
 import requests
+import base64
 
-# Твой репозиторий и файл
 REPO = "Artmi4/vpn-bot-tg"
 FILE_PATH = "best_configs.json"
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
@@ -55,13 +56,12 @@ def update_github_file(content):
         "Authorization": f"Bearer {GITHUB_TOKEN}",
         "Accept": "application/vnd.github+json",
     }
-    # Получаем текущий SHA файла (нужен для обновления)
     r = requests.get(url, headers=headers)
     sha = r.json().get("sha") if r.status_code == 200 else None
 
     payload = {
         "message": "Update best configs via Vercel",
-        "content": __import__("base64").b64encode(content.encode()).decode(),
+        "content": base64.b64encode(content.encode()).decode(),
     }
     if sha:
         payload["sha"] = sha
@@ -69,24 +69,26 @@ def update_github_file(content):
     r = requests.put(url, headers=headers, json=payload)
     print("GitHub update status:", r.status_code)
 
-def handler(request):
-    uris = download_configs()
-    print(f"Скачано конфигов: {len(uris)}")
+class handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        uris = download_configs()
+        results = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=30) as ex:
+            for res in ex.map(check_uri, uris):
+                if res:
+                    results.append(res)
 
-    results = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=30) as ex:
-        for res in ex.map(check_uri, uris):
-            if res:
-                results.append(res)
+        results.sort(key=lambda x: x["ping"])
+        top = results[:15]
 
-    results.sort(key=lambda x: x["ping"])
-    top = results[:15]
+        lines = []
+        for i, item in enumerate(top, 1):
+            lines.append(f"{i}. [{item['ping']} ms] {item['name']}\n{item['uri']}")
 
-    lines = []
-    for i, item in enumerate(top, 1):
-        lines.append(f"{i}. [{item['ping']} ms] {item['name']}\n{item['uri']}")
+        text = "\n\n".join(lines) if lines else "Рабочих конфигов сейчас не найдено."
+        update_github_file(json.dumps({"text": text}, ensure_ascii=False, indent=2))
 
-    text = "\n\n".join(lines) if lines else "Рабочих конфигов сейчас не найдено."
-    update_github_file(json.dumps({"text": text}, ensure_ascii=False, indent=2))
-
-    return {"status": "ok", "checked": len(uris), "alive": len(results)}
+        self.send_response(200)
+        self.send_header("Content-type", "application/json")
+        self.end_headers()
+        self.wfile.write(json.dumps({"status": "ok", "alive": len(results)}).encode())
