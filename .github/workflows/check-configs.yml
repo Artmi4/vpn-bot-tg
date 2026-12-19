@@ -1,0 +1,35 @@
+name: Check VPN Configs
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # каждые 30 минут
+  workflow_dispatch:          # возможность запустить вручную
+
+permissions:
+  contents: write             # нужно для коммита результатов
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt   # если есть
+
+      - name: Run checker
+        run: python main.py                 # ваш скрипт проверки
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add best_configs.json         # файл с результатами
+          git commit -m "Update configs" || echo "No changes"
+          git push
