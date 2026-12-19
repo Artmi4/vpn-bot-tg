@@ -313,20 +313,21 @@ def test_with_xray(uri, worker_port):
             return None
 
         t0 = time.time()
-        s = socket.create_connection(("127.0.0.1", worker_port), timeout=3.0)
-        s.settimeout(3.0)
+        s = socket.create_connection(("127.0.0.1", worker_port), timeout=4.0)
+        s.settimeout(4.0)
         try:
             s.sendall(b"\x05\x01\x00")
             if recv_exact(s, 2) != b"\x05\x00":
                 return None
-            req = b"\x05\x01\x00\x01" + socket.inet_aton("1.1.1.1") + struct.pack("!H", 80)
+            target_host = b"www.gstatic.com"
+            req = b"\x05\x01\x00\x03" + bytes([len(target_host)]) + target_host + struct.pack("!H", 80)
             s.sendall(req)
             resp = s.recv(10)
             if len(resp) < 2 or resp[1] != 0:
                 return None
-            s.sendall(b"GET /generate_204 HTTP/1.1\r\nHost: cp.cloudflare.com\r\nConnection: close\r\n\r\n")
+            s.sendall(b"GET /generate_204 HTTP/1.1\r\nHost: www.gstatic.com\r\nConnection: close\r\n\r\n")
             data = s.recv(128)
-            if not data or b"HTTP/" not in data:
+            if not data or (b"204" not in data and b"200" not in data):
                 return None
             ping = max(1, int((time.time() - t0) * 1000))
         finally:
@@ -360,7 +361,7 @@ def update_github_file(content):
     r = requests.get(url, headers=headers)
     sha = r.json().get("sha") if r.status_code == 200 else None
     payload = {
-        "message": "Update best configs via Vercel (Xray test)",
+        "message": "Update best configs via Vercel (Google target)",
         "content": base64.b64encode(content.encode()).decode(),
     }
     if sha:
@@ -373,15 +374,13 @@ class handler(BaseHTTPRequestHandler):
         xray_ok = ensure_xray()
         uris, source_count = download_configs()
         prev = get_prev_data()
-        old_items = prev.get("items", [])[:4]
+        old_items = prev.get("items", [])[:3]
         old_uris = [x["uri"] for x in old_items if isinstance(x, dict) and x.get("uri")]
         cursor = int(prev.get("cursor", 0)) if isinstance(prev, dict) else 0
 
-        batch_size = 36
+        batch_size = 30
         if uris:
-            batch = []
-            for i in range(batch_size):
-                batch.append(uris[(cursor + i) % len(uris)])
+            batch = [uris[(cursor + i) % len(uris)] for i in range(batch_size)]
             new_cursor = (cursor + batch_size) % len(uris)
         else:
             batch = []
@@ -413,7 +412,7 @@ class handler(BaseHTTPRequestHandler):
                         results.append(res)
 
         results.sort(key=lambda x: x["ping"])
-        top = results[:10]
+        top = results[:8]
 
         items = []
         lines = []
@@ -421,10 +420,7 @@ class handler(BaseHTTPRequestHandler):
             lines.append(f"{i}. [{item['ping']} ms] {item['name']}\n{item['uri']}")
             items.append(item)
 
-        if lines:
-            text = "\n\n".join(lines)
-        else:
-            text = "Рабочих конфигов через Xray сейчас не найдено."
+        text = "\n\n".join(lines) if lines else "Рабочих конфигов через Xray сейчас не найдено."
 
         payload = json.dumps(
             {"text": text, "items": items, "cursor": new_cursor},
