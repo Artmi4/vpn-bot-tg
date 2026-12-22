@@ -399,7 +399,7 @@ def update_github_file(content):
     r = requests.get(url, headers=headers)
     sha = r.json().get("sha") if r.status_code == 200 else None
     payload = {
-        "message": "Update configs: RU white ready + verified black only",
+        "message": "Update configs: white + black + rejected",
         "content": base64.b64encode(content.encode()).decode(),
     }
     if sha:
@@ -419,7 +419,6 @@ class handler(BaseHTTPRequestHandler):
         cursor_white = int(prev.get("cursor_white", 0))
         cursor_black = int(prev.get("cursor_black", 0))
 
-        # 1. Белый список: берём готовые для РФ порцией по 4 (без проверки из США)
         white_items = []
         if white_uris:
             w_batch = [white_uris[(cursor_white + i) % len(white_uris)] for i in range(min(4, len(white_uris)))]
@@ -438,7 +437,6 @@ class handler(BaseHTTPRequestHandler):
         else:
             new_cursor_white = 0
 
-        # 2. Чёрный список: проверяем порцией через Xray из США
         batch_size = 36
         if black_uris:
             b_batch = [black_uris[(cursor_black + i) % len(black_uris)] for i in range(min(batch_size, len(black_uris)))]
@@ -471,17 +469,31 @@ class handler(BaseHTTPRequestHandler):
                         black_results.append(res)
 
         black_results.sort(key=lambda x: x["ping"])
+        alive_black_uris = {it["uri"] for it in black_results}
         black_items = []
         for it in black_results[:6]:
             it["category"] = "black"
             black_items.append(it)
 
-        # Если в этой порции мёртвые — оставляем прошлые живые чёрные, а не мёртвых кандидатов
+        # Сохраняем отсеянные (не прошли Xray из США) для ручной проверки
+        rejected_items = []
+        for u in b_batch:
+            if u not in alive_black_uris:
+                parsed = parse_any(u)
+                if parsed:
+                    _, _, _, name = parsed
+                    rejected_items.append({
+                        "name": name,
+                        "uri": u,
+                        "category": "black",
+                        "reason": "не прошёл Xray из США"
+                    })
+        rejected_items = rejected_items[:15]
+
         if not black_items:
             prev_items = prev.get("items", []) if isinstance(prev, dict) else []
             black_items = [x for x in prev_items if x.get("category") == "black" and x.get("verified")][:6]
 
-        # Убираем дубли по uri
         seen = set()
         items = []
         for it in white_items + black_items:
@@ -508,6 +520,7 @@ class handler(BaseHTTPRequestHandler):
             {
                 "text": text,
                 "items": items,
+                "rejected": rejected_items,
                 "cursor_white": new_cursor_white,
                 "cursor_black": new_cursor_black
             },
@@ -525,6 +538,7 @@ class handler(BaseHTTPRequestHandler):
             "black_checked": len(b_batch),
             "black_alive": len(black_results),
             "black_saved": len(black_items),
+            "rejected_saved": len(rejected_items),
             "github_status": gh_status,
         }
         self.send_response(200)
