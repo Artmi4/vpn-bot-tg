@@ -6,16 +6,45 @@ import requests
 REPO = "Artmi4/vpn-bot-tg"
 FILE_PATH = "best_configs.json"
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
+ADMIN_CHAT_ID = os.environ.get("ADMIN_CHAT_ID")
 
-SOURCE_REPO = "igareck/vpn-configs-for-russia"
+SOURCE_REPOS = [
+    "igareck/vpn-configs-for-russia",
+    "BIN-Network/Free-VPN-Configs",
+    "Hidashimora/free-vpn-anti-rkn",
+]
+
 FALLBACK_URLS = [
     "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS_mobile.txt",
     "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_SS+All_RUS.txt",
+    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Vless-Reality-White-Lists-Rus-Mobile.txt",
+    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Vless-Reality-White-Lists-Rus-Cable.txt",
+    "https://raw.githubusercontent.com/BIN-Network/Free-VPN-Configs/main/catalog/all.txt",
 ]
 
 XRAY_URL = "https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip"
 XRAY_PATH = "/tmp/xray_bin"
 _xray_lock = threading.Lock()
+
+def send_telegram(text):
+    if not TELEGRAM_BOT_TOKEN or not ADMIN_CHAT_ID:
+        return False
+    try:
+        r = requests.post(
+            f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
+            json={
+                "chat_id": ADMIN_CHAT_ID,
+                "text": text,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True
+            },
+            timeout=10
+        )
+        return r.status_code == 200
+    except Exception as e:
+        print("Telegram notify error:", e)
+        return False
 
 def ensure_xray():
     with _xray_lock:
@@ -42,14 +71,24 @@ def ensure_xray():
 
 def get_source_urls():
     urls = []
-    try:
-        r = requests.get(f"https://api.github.com/repos/{SOURCE_REPO}/contents", timeout=15)
-        if r.status_code == 200:
-            for item in r.json():
-                if item.get("name", "").endswith(".txt") and item.get("download_url"):
-                    urls.append(item["download_url"])
-    except Exception as e:
-        print("Ошибка листинга:", e)
+    for repo in SOURCE_REPOS:
+        found = False
+        for branch in ("main", "master"):
+            try:
+                api = f"https://api.github.com/repos/{repo}/git/trees/{branch}?recursive=1"
+                r = requests.get(api, timeout=15)
+                if r.status_code == 200:
+                    for item in r.json().get("tree", []):
+                        path = item.get("path", "")
+                        if path.endswith(".txt") and item.get("type") == "blob":
+                            raw = f"https://raw.githubusercontent.com/{repo}/{branch}/{urllib.parse.quote(path)}"
+                            urls.append(raw)
+                            found = True
+                    if found:
+                        break
+            except Exception as e:
+                print("Ошибка листинга:", repo, branch, e)
+    urls = list(dict.fromkeys(urls))
     return urls or FALLBACK_URLS
 
 def maybe_b64_decode(text):
@@ -66,9 +105,9 @@ def maybe_b64_decode(text):
 def download_configs():
     uris = []
     urls = get_source_urls()
-    for url in urls:
+    for url in urls[:40]:
         try:
-            r = requests.get(url, timeout=15)
+            r = requests.get(url, timeout=12)
             if r.status_code == 200:
                 text = maybe_b64_decode(r.text)
                 for line in text.splitlines():
@@ -253,6 +292,17 @@ def parse_ss(uri):
     except Exception:
         return None
 
+def parse_any(uri):
+    if uri.startswith("vless://"):
+        return parse_vless(uri)
+    if uri.startswith("vmess://"):
+        return parse_vmess(uri)
+    if uri.startswith("trojan://"):
+        return parse_trojan(uri)
+    if uri.startswith("ss://"):
+        return parse_ss(uri)
+    return None
+
 def recv_exact(s, n):
     buf = b""
     while len(buf) < n:
@@ -263,16 +313,7 @@ def recv_exact(s, n):
     return buf
 
 def test_with_xray(uri, worker_port):
-    if uri.startswith("vless://"):
-        parsed = parse_vless(uri)
-    elif uri.startswith("vmess://"):
-        parsed = parse_vmess(uri)
-    elif uri.startswith("trojan://"):
-        parsed = parse_trojan(uri)
-    elif uri.startswith("ss://"):
-        parsed = parse_ss(uri)
-    else:
-        return None
+    parsed = parse_any(uri)
     if not parsed:
         return None
     outbound, host, port, name = parsed
@@ -298,7 +339,7 @@ def test_with_xray(uri, worker_port):
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL
         )
-        deadline = time.time() + 1.5
+        deadline = time.time() + 1.0
         ready = False
         while time.time() < deadline:
             if proc.poll() is not None:
@@ -312,27 +353,37 @@ def test_with_xray(uri, worker_port):
         if not ready:
             return None
 
-        t0 = time.time()
-        s = socket.create_connection(("127.0.0.1", worker_port), timeout=4.0)
-        s.settimeout(4.0)
-        try:
-            s.sendall(b"\x05\x01\x00")
-            if recv_exact(s, 2) != b"\x05\x00":
-                return None
-            target_host = b"www.gstatic.com"
-            req = b"\x05\x01\x00\x03" + bytes([len(target_host)]) + target_host + struct.pack("!H", 80)
-            s.sendall(req)
-            resp = s.recv(10)
-            if len(resp) < 2 or resp[1] != 0:
-                return None
-            s.sendall(b"GET /generate_204 HTTP/1.1\r\nHost: www.gstatic.com\r\nConnection: close\r\n\r\n")
-            data = s.recv(128)
-            if not data or (b"204" not in data and b"200" not in data):
-                return None
-            ping = max(1, int((time.time() - t0) * 1000))
-        finally:
-            s.close()
-        return {"ping": ping, "name": name, "uri": uri}
+        for target_host_str, req_path in [("ya.ru", "/"), ("www.gstatic.com", "/generate_204")]:
+            t0 = time.time()
+            s = None
+            try:
+                s = socket.create_connection(("127.0.0.1", worker_port), timeout=2.5)
+                s.settimeout(2.5)
+                s.sendall(b"\x05\x01\x00")
+                if recv_exact(s, 2) != b"\x05\x00":
+                    continue
+                th = target_host_str.encode()
+                req = b"\x05\x01\x00\x03" + bytes([len(th)]) + th + struct.pack("!H", 80)
+                s.sendall(req)
+                resp = s.recv(10)
+                if len(resp) < 2 or resp[1] != 0:
+                    continue
+                s.sendall(
+                    f"GET {req_path} HTTP/1.1\r\nHost: {target_host_str}\r\nConnection: close\r\n\r\n".encode()
+                )
+                data = s.recv(128)
+                if data and data.startswith(b"HTTP/"):
+                    ping = max(1, int((time.time() - t0) * 1000))
+                    return {"ping": ping, "name": name, "uri": uri, "verified": True}
+            except Exception:
+                pass
+            finally:
+                if s:
+                    try:
+                        s.close()
+                    except Exception:
+                        pass
+        return None
     except Exception:
         return None
     finally:
@@ -361,7 +412,7 @@ def update_github_file(content):
     r = requests.get(url, headers=headers)
     sha = r.json().get("sha") if r.status_code == 200 else None
     payload = {
-        "message": "Update best configs via Vercel (Google target)",
+        "message": "Update best configs via Vercel (ya.ru + gstatic test)",
         "content": base64.b64encode(content.encode()).decode(),
     }
     if sha:
@@ -373,20 +424,16 @@ class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         xray_ok = ensure_xray()
         uris, source_count = download_configs()
-        prev = get_prev_data()
-        old_items = prev.get("items", [])[:3]
-        old_uris = [x["uri"] for x in old_items if isinstance(x, dict) and x.get("uri")]
-        cursor = int(prev.get("cursor", 0)) if isinstance(prev, dict) else 0
+        prev = get_prev_data() if isinstance(get_prev_data(), dict) else {}
+        cursor = int(prev.get("cursor", 0))
 
-        batch_size = 30
+        batch_size = 45
         if uris:
-            batch = [uris[(cursor + i) % len(uris)] for i in range(batch_size)]
+            batch = [uris[(cursor + i) % len(uris)] for i in range(min(batch_size, len(uris)))]
             new_cursor = (cursor + batch_size) % len(uris)
         else:
             batch = []
             new_cursor = 0
-
-        candidates = list(dict.fromkeys(old_uris + batch))
 
         q_ports = queue.Queue()
         for p in range(10810, 10830):
@@ -405,22 +452,35 @@ class handler(BaseHTTPRequestHandler):
                 q_ports.put(p)
 
         results = []
-        if xray_ok and candidates:
+        if xray_ok and batch:
             with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-                for res in ex.map(run_one, candidates):
+                for res in ex.map(run_one, batch):
                     if res:
                         results.append(res)
 
         results.sort(key=lambda x: x["ping"])
         top = results[:8]
 
-        items = []
-        lines = []
-        for i, item in enumerate(top, 1):
-            lines.append(f"{i}. [{item['ping']} ms] {item['name']}\n{item['uri']}")
-            items.append(item)
+        items = list(top)
+        if not items and batch:
+            # Fallback: сохраняем 5 кандидатов без проверки, чтобы бот не оставался пустым
+            for u in batch[:5]:
+                parsed = parse_any(u)
+                if parsed:
+                    _, _, _, name = parsed
+                    items.append({"ping": 0, "name": name, "uri": u, "verified": False})
 
-        text = "\n\n".join(lines) if lines else "Рабочих конфигов через Xray сейчас не найдено."
+        lines = []
+        for i, item in enumerate(items, 1):
+            if item.get("verified", True):
+                lines.append(f"{i}. [{item['ping']} ms] {item['name']}\n{item['uri']}")
+            else:
+                lines.append(f"{i}. [кандидат, не проверен] {item['name']}\n{item['uri']}")
+
+        if lines:
+            text = "\n\n".join(lines)
+        else:
+            text = "Конфиги не скачались — проверь исходные репозитории."
 
         payload = json.dumps(
             {"text": text, "items": items, "cursor": new_cursor},
@@ -428,13 +488,32 @@ class handler(BaseHTTPRequestHandler):
         )
         gh_status, gh_info = update_github_file(payload)
 
+        prev_items = prev.get("items", []) if isinstance(prev, dict) else []
+        prev_uris = {x.get("uri") for x in prev_items if isinstance(x, dict) and x.get("uri")}
+        new_items = [it for it in top if it["uri"] not in prev_uris]
+
+        if new_items:
+            notify_lines = []
+            for i, it in enumerate(new_items[:5], 1):
+                safe_name = (it["name"] or "Server").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                safe_uri = it["uri"].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                notify_lines.append(f"{i}. ⚡ <b>{it['ping']} ms</b> — {safe_name}\n<pre>{safe_uri}</pre>")
+            notify_text = (
+                f"🆕 <b>Найдены новые рабочие конфиги ({len(new_items)})</b>\n\n"
+                + "\n\n".join(notify_lines)
+                + "\n\nНажми на блок со ссылкой, чтобы скопировать."
+            )
+            send_telegram(notify_text)
+
         response = {
             "status": "ok",
             "xray_ok": xray_ok,
+            "sources": source_count,
             "downloaded": len(uris),
-            "tested": len(candidates),
+            "tested": len(batch),
             "alive": len(results),
             "items_saved": len(items),
+            "new_notified": len(new_items),
             "cursor": new_cursor,
             "github_status": gh_status,
             "github_info": gh_info,
