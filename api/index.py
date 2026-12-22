@@ -9,17 +9,16 @@ GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 ADMIN_CHAT_ID = os.environ.get("ADMIN_CHAT_ID")
 
-SOURCE_REPOS = [
-    "igareck/vpn-configs-for-russia",
-]
-
-FALLBACK_WHITE = [
+WHITE_URLS = [
     "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-SNI-RU-all.txt",
+    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-all.txt",
+    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-SNI-RU-mobile.txt",
+    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-mobile.txt",
     "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Vless-Reality-White-Lists-Rus-Mobile.txt",
     "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Vless-Reality-White-Lists-Rus-Cable.txt",
 ]
 
-FALLBACK_BLACK = [
+BLACK_URLS = [
     "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS_mobile.txt",
     "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_SS+All_RUS.txt",
 ]
@@ -70,40 +69,6 @@ def ensure_xray():
             print("Xray download error:", e)
             return False
 
-def get_source_urls():
-    white_urls = []
-    black_urls = []
-    for repo in SOURCE_REPOS:
-        found = False
-        for branch in ("main", "master"):
-            try:
-                api = f"https://api.github.com/repos/{repo}/git/trees/{branch}?recursive=1"
-                r = requests.get(api, timeout=15)
-                if r.status_code == 200:
-                    tree = r.json().get("tree", [])
-                    # Сначала файлы в корне, потом остальные
-                    tree_sorted = sorted(
-                        [x for x in tree if x.get("path", "").endswith(".txt") and x.get("type") == "blob"],
-                        key=lambda x: x["path"].count("/")
-                    )
-                    for item in tree_sorted:
-                        path = item["path"]
-                        low = path.lower()
-                        raw = f"https://raw.githubusercontent.com/{repo}/{branch}/{urllib.parse.quote(path)}"
-                        if "white" in low or "sni" in low:
-                            white_urls.append(raw)
-                            found = True
-                        elif "black" in low:
-                            black_urls.append(raw)
-                            found = True
-                    if found:
-                        break
-            except Exception as e:
-                print("Ошибка листинга:", repo, branch, e)
-    white_urls = list(dict.fromkeys(white_urls)) or FALLBACK_WHITE
-    black_urls = list(dict.fromkeys(black_urls)) or FALLBACK_BLACK
-    return white_urls, black_urls
-
 def maybe_b64_decode(text):
     stripped = "".join(text.split())
     if len(stripped) > 20 and "." not in stripped[:30]:
@@ -115,25 +80,57 @@ def maybe_b64_decode(text):
             pass
     return text
 
-def fetch_uris(urls, limit_files=25):
+def fetch_one(url):
+    try:
+        r = requests.get(url, timeout=8)
+        if r.status_code != 200:
+            return []
+        text = maybe_b64_decode(r.text)
+        out = []
+        for line in text.splitlines():
+            line = line.strip()
+            if line.startswith(("vless://", "vmess://", "trojan://", "ss://")):
+                out.append(line)
+        return out
+    except Exception:
+        return []
+
+def fetch_many(urls):
     uris = []
-    for url in urls[:limit_files]:
-        try:
-            r = requests.get(url, timeout=12)
-            if r.status_code == 200:
-                text = maybe_b64_decode(r.text)
-                for line in text.splitlines():
-                    line = line.strip()
-                    if line.startswith(("vless://", "vmess://", "trojan://", "ss://")):
-                        uris.append(line)
-        except Exception as e:
-            print("Ошибка скачивания", url, e)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        for part in ex.map(fetch_one, urls):
+            uris.extend(part)
     return list(dict.fromkeys(uris))
+
+def discover_extra_urls():
+    """Пробуем через содержимое корня репозитория найти txt-файлы white/sni."""
+    white = []
+    black = []
+    try:
+        r = requests.get(
+            "https://api.github.com/repos/igareck/vpn-configs-for-russia/contents",
+            headers={"User-Agent": "vpn-bot-checker"},
+            timeout=10
+        )
+        if r.status_code == 200:
+            for item in r.json():
+                name = item.get("name", "")
+                low = name.lower()
+                url = item.get("download_url")
+                if not url or not name.endswith(".txt"):
+                    continue
+                if "white" in low or "sni" in low or "wl" in low:
+                    white.append(url)
+                elif "black" in low:
+                    black.append(url)
+    except Exception:
+        pass
+    return white, black
 
 def get_prev_data():
     try:
         r = requests.get(
-            f"https://raw.githubusercontent.com/{REPO}/main/{FILE_PATH}",
+            f"https://raw.githubusercontent.com/{REPO}/main/{FILE_PATH}?ts={int(time.time())}",
             timeout=10
         )
         if r.status_code == 200:
@@ -368,8 +365,8 @@ def test_with_xray(uri, worker_port):
         t0 = time.time()
         s = None
         try:
-            s = socket.create_connection(("127.0.0.1", worker_port), timeout=2.5)
-            s.settimeout(2.5)
+            s = socket.create_connection(("127.0.0.1", worker_port), timeout=2.2)
+            s.settimeout(2.2)
             s.sendall(b"\x05\x01\x00")
             if recv_exact(s, 2) != b"\x05\x00":
                 return None
@@ -421,7 +418,7 @@ def update_github_file(content):
     r = requests.get(url, headers=headers)
     sha = r.json().get("sha") if r.status_code == 200 else None
     payload = {
-        "message": "Update best configs (white+black)",
+        "message": "Update best configs (white+black v2)",
         "content": base64.b64encode(content.encode()).decode(),
     }
     if sha:
@@ -432,57 +429,55 @@ def update_github_file(content):
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         xray_ok = ensure_xray()
-        white_urls, black_urls = get_source_urls()
 
-        white_uris = fetch_uris(white_urls, limit_files=15)
-        black_uris = fetch_uris(black_urls, limit_files=15)
+        # 1. Сначала белый список — прямые ссылки + автообнаружение
+        white_urls = list(WHITE_URLS)
+        black_urls = list(BLACK_URLS)
+        extra_white, extra_black = discover_extra_urls()
+        white_urls.extend(extra_white)
+        black_urls.extend(extra_black)
+        white_urls = list(dict.fromkeys(white_urls))
+        black_urls = list(dict.fromkeys(black_urls))
 
+        white_uris = fetch_many(white_urls[:10])
+        black_uris = fetch_many(black_urls[:6])
+
+        white_items = []
+        for u in white_uris[:5]:
+            parsed = parse_any(u)
+            if parsed:
+                _, _, _, name = parsed
+                white_items.append({
+                    "ping": None,
+                    "name": name,
+                    "uri": u,
+                    "verified": False,
+                    "category": "white"
+                })
+
+        # 2. Чёрный список — проверяем порцией через Xray
         prev = get_prev_data()
         if not isinstance(prev, dict):
             prev = {}
-
-        cursor_white = int(prev.get("cursor_white", 0))
         cursor_black = int(prev.get("cursor_black", 0))
 
-        # Белые списки: берём порцию без Xray-проверки из США (она их ломает)
-        white_items = []
-        white_batch = 4
-        if white_uris:
-            w_batch = [white_uris[(cursor_white + i) % len(white_uris)] for i in range(min(white_batch, len(white_uris)))]
-            new_cursor_white = (cursor_white + white_batch) % len(white_uris)
-            for u in w_batch:
-                parsed = parse_any(u)
-                if parsed:
-                    _, _, _, name = parsed
-                    white_items.append({
-                        "ping": None,
-                        "name": name,
-                        "uri": u,
-                        "verified": False,
-                        "category": "white"
-                    })
-        else:
-            new_cursor_white = 0
-
-        # Чёрные списки: проверяем через Xray из США
-        black_items = []
-        black_batch_size = 30
+        batch_size = 16
         if black_uris:
-            b_batch = [black_uris[(cursor_black + i) % len(black_uris)] for i in range(min(black_batch_size, len(black_uris)))]
-            new_cursor_black = (cursor_black + black_batch_size) % len(black_uris)
+            b_batch = [black_uris[(cursor_black + i) % len(black_uris)] for i in range(min(batch_size, len(black_uris)))]
+            new_cursor_black = (cursor_black + batch_size) % len(black_uris)
         else:
             b_batch = []
             new_cursor_black = 0
 
         q_ports = queue.Queue()
-        for p in range(10810, 10825):
+        for p in range(10810, 10820):
             q_ports.put(p)
 
         def run_one(u):
             if not xray_ok:
                 return None
             try:
-                p = q_ports.get(timeout=2)
+                p = q_ports.get(timeout=1.5)
             except Exception:
                 return None
             try:
@@ -492,7 +487,7 @@ class handler(BaseHTTPRequestHandler):
 
         black_results = []
         if xray_ok and b_batch:
-            with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
                 for res in ex.map(run_one, b_batch):
                     if res:
                         black_results.append(res)
@@ -501,8 +496,7 @@ class handler(BaseHTTPRequestHandler):
         black_items = black_results[:4]
 
         if not black_items and b_batch:
-            # Если из США ничего не прошло — отдаём 2 кандидата из чёрных
-            for u in b_batch[:2]:
+            for u in b_batch[:3]:
                 parsed = parse_any(u)
                 if parsed:
                     _, _, _, name = parsed
@@ -525,7 +519,7 @@ class handler(BaseHTTPRequestHandler):
             lines.append("🌍 Чёрный список:")
             offset = len(white_items)
             for i, it in enumerate(black_items, offset + 1):
-                ping_str = f"{it['ping']} ms" if it.get("ping") else "не проверен"
+                ping_str = f"{it['ping']} ms" if it.get("ping") else "не проверен из США"
                 lines.append(f"{i}. [{ping_str}] {it['name']}\n{it['uri']}")
 
         text = "\n\n".join(lines) if lines else "Конфиги не скачались."
@@ -534,7 +528,6 @@ class handler(BaseHTTPRequestHandler):
             {
                 "text": text,
                 "items": items,
-                "cursor_white": new_cursor_white,
                 "cursor_black": new_cursor_black
             },
             ensure_ascii=False,
@@ -542,11 +535,10 @@ class handler(BaseHTTPRequestHandler):
         )
         gh_status, gh_info = update_github_file(payload)
 
-        # Уведомления только по новым проверенным чёрным конфигам
+        # Уведомления по новым живым чёрным
         prev_items = prev.get("items", []) if isinstance(prev, dict) else []
         prev_uris = {x.get("uri") for x in prev_items if isinstance(x, dict) and x.get("uri")}
         new_black = [it for it in black_items if it.get("verified") and it["uri"] not in prev_uris]
-
         if new_black:
             notify_lines = []
             for i, it in enumerate(new_black[:3], 1):
@@ -554,7 +546,7 @@ class handler(BaseHTTPRequestHandler):
                 safe_uri = it["uri"].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
                 notify_lines.append(f"{i}. ⚡ <b>{it['ping']} ms</b> — {safe_name}\n<pre>{safe_uri}</pre>")
             send_telegram(
-                f"🆕 <b>Новые рабочие конфиги из чёрного списка ({len(new_black)})</b>\n\n"
+                f"🆕 <b>Новые рабочие конфиги ({len(new_black)})</b>\n\n"
                 + "\n\n".join(notify_lines)
                 + "\n\nНажми на блок со ссылкой, чтобы скопировать."
             )
@@ -562,13 +554,15 @@ class handler(BaseHTTPRequestHandler):
         response = {
             "status": "ok",
             "xray_ok": xray_ok,
+            "white_urls_checked": len(white_urls[:10]),
             "white_found": len(white_uris),
-            "black_found": len(black_uris),
             "white_saved": len(white_items),
+            "black_found": len(black_uris),
             "black_checked": len(b_batch),
             "black_alive": len(black_results),
             "black_saved": len(black_items),
             "github_status": gh_status,
+            "sample_white": white_uris[0][:80] if white_uris else None,
         }
         self.send_response(200)
         self.send_header("Content-type", "application/json")
