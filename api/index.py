@@ -10,10 +10,9 @@ TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 ADMIN_CHAT_ID = os.environ.get("ADMIN_CHAT_ID")
 
 WHITE_URLS = [
-    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-SNI-RU-all.txt",
-    "https://raw.githack.com/igareck/vpn-configs-for-russia/main/WHITE-SNI-RU-all.txt",
-    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-all.txt",
-    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Export/Base64/PROXIES_ONLY/WHITE-SNI-RU-all-base64.txt",
+    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Vless-Reality-White-Lists-Rus-Mobile.txt",
+    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Vless-Reality-White-Lists-Rus-Cable.txt",
+    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-SNI-RU-all.txt",
 ]
 
 BLACK_URLS = [
@@ -40,8 +39,7 @@ def send_telegram(text):
             timeout=10
         )
         return r.status_code == 200
-    except Exception as e:
-        print("Telegram notify error:", e)
+    except Exception:
         return False
 
 def ensure_xray():
@@ -63,8 +61,7 @@ def ensure_xray():
                         break
             os.chmod(XRAY_PATH, 0o755)
             return os.path.exists(XRAY_PATH)
-        except Exception as e:
-            print("Xray download error:", e)
+        except Exception:
             return False
 
 def maybe_b64_decode(text):
@@ -78,6 +75,17 @@ def maybe_b64_decode(text):
             pass
     return text
 
+def clean_name(name):
+    try:
+        if "%" in name:
+            name = urllib.parse.unquote(name)
+    except Exception:
+        pass
+    name = "".join(ch for ch in name if ch.isprintable()).strip()
+    if not name or "*CIDR" in name:
+        return "VPN Server"
+    return name[:40]
+
 def fetch_one(url):
     try:
         r = requests.get(url, timeout=8)
@@ -88,7 +96,8 @@ def fetch_one(url):
         for line in text.splitlines():
             line = line.strip()
             if line.startswith(("vless://", "vmess://", "trojan://", "ss://")):
-                out.append(line)
+                if "*CIDR" not in line:
+                    out.append(line)
         return out
     except Exception:
         return []
@@ -132,7 +141,7 @@ def parse_vmess(uri):
         path = str(data.get("path", "") or "")
         tls = str(data.get("tls", "") or "")
         sni = str(data.get("sni", "") or "")
-        ps = str(data.get("ps", "") or name or add)
+        ps = clean_name(str(data.get("ps", "") or name or add))
         if not add or not uid:
             return None
         stream = {
@@ -156,7 +165,7 @@ def parse_vmess(uri):
             },
             "streamSettings": stream
         }
-        return outbound, add, port, ps[:45]
+        return outbound, add, port, ps
     except Exception:
         return None
 
@@ -178,7 +187,7 @@ def parse_vless(uri):
         pbk = g("pbk", "")
         sid = g("sid", "")
         spx = g("spx", "/")
-        name = urllib.parse.unquote(u.fragment) or f"{host}:{port}"
+        name = clean_name(urllib.parse.unquote(u.fragment) or f"{host}:{port}")
         if not host or not uid:
             return None
         stream = {"network": net, "security": security}
@@ -204,7 +213,7 @@ def parse_vless(uri):
             "settings": {"vnext": [{"address": host, "port": port, "users": [user]}]},
             "streamSettings": stream
         }
-        return outbound, host, port, name[:45]
+        return outbound, host, port, name
     except Exception:
         return None
 
@@ -220,7 +229,7 @@ def parse_trojan(uri):
         sni = g("sni") or g("peer") or host
         hhost = g("host") or sni
         path = urllib.parse.unquote(g("path", "/"))
-        name = urllib.parse.unquote(u.fragment) or f"{host}:{port}"
+        name = clean_name(urllib.parse.unquote(u.fragment) or f"{host}:{port}")
         if not host or not pwd:
             return None
         stream = {
@@ -237,7 +246,7 @@ def parse_trojan(uri):
             "settings": {"servers": [{"address": host, "port": port, "password": pwd}]},
             "streamSettings": stream
         }
-        return outbound, host, port, name[:45]
+        return outbound, host, port, name
     except Exception:
         return None
 
@@ -247,7 +256,7 @@ def parse_ss(uri):
         name = ""
         if "#" in raw:
             raw, frag = raw.split("#", 1)
-            name = urllib.parse.unquote(frag)
+            name = clean_name(urllib.parse.unquote(frag))
         raw = raw.split("?")[0]
         if "@" in raw:
             userinfo, hostport = raw.rsplit("@", 1)
@@ -270,7 +279,7 @@ def parse_ss(uri):
             "settings": {"servers": [{"address": host, "port": port, "method": method, "password": pwd}]},
             "streamSettings": {"network": "tcp", "security": "none"}
         }
-        return outbound, host, port, (name or f"{host}:{port}")[:45]
+        return outbound, host, port, (name or f"{host}:{port}")[:40]
     except Exception:
         return None
 
@@ -321,7 +330,7 @@ def test_with_xray(uri, worker_port):
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL
         )
-        deadline = time.time() + 1.0
+        deadline = time.time() + 0.9
         ready = False
         while time.time() < deadline:
             if proc.poll() is not None:
@@ -335,36 +344,32 @@ def test_with_xray(uri, worker_port):
         if not ready:
             return None
 
-        for target_host_str, req_path in [("ya.ru", "/"), ("www.gstatic.com", "/generate_204")]:
-            t0 = time.time()
-            s = None
-            try:
-                s = socket.create_connection(("127.0.0.1", worker_port), timeout=2.2)
-                s.settimeout(2.2)
-                s.sendall(b"\x05\x01\x00")
-                if recv_exact(s, 2) != b"\x05\x00":
-                    continue
-                th = target_host_str.encode()
-                req = b"\x05\x01\x00\x03" + bytes([len(th)]) + th + struct.pack("!H", 80)
-                s.sendall(req)
-                resp = s.recv(10)
-                if len(resp) < 2 or resp[1] != 0:
-                    continue
-                s.sendall(
-                    f"GET {req_path} HTTP/1.1\r\nHost: {target_host_str}\r\nConnection: close\r\n\r\n".encode()
-                )
-                data = s.recv(128)
-                if data and data.startswith(b"HTTP/"):
-                    ping = max(1, int((time.time() - t0) * 1000))
-                    return {"ping": ping, "name": name, "uri": uri, "verified": True}
-            except Exception:
-                pass
-            finally:
-                if s:
-                    try:
-                        s.close()
-                    except Exception:
-                        pass
+        t0 = time.time()
+        s = None
+        try:
+            s = socket.create_connection(("127.0.0.1", worker_port), timeout=2.0)
+            s.settimeout(2.0)
+            s.sendall(b"\x05\x01\x00")
+            if recv_exact(s, 2) != b"\x05\x00":
+                return None
+            req = b"\x05\x01\x00\x01" + socket.inet_aton("1.1.1.1") + struct.pack("!H", 80)
+            s.sendall(req)
+            resp = s.recv(10)
+            if len(resp) < 2 or resp[1] != 0:
+                return None
+            s.sendall(b"GET /generate_204 HTTP/1.1\r\nHost: cp.cloudflare.com\r\nConnection: close\r\n\r\n")
+            data = s.recv(128)
+            if data and data.startswith(b"HTTP/"):
+                ping = max(1, int((time.time() - t0) * 1000))
+                return {"ping": ping, "name": name, "uri": uri, "verified": True}
+        except Exception:
+            pass
+        finally:
+            if s:
+                try:
+                    s.close()
+                except Exception:
+                    pass
         return None
     except Exception:
         return None
@@ -394,7 +399,7 @@ def update_github_file(content):
     r = requests.get(url, headers=headers)
     sha = r.json().get("sha") if r.status_code == 200 else None
     payload = {
-        "message": "Update best configs (white ya.ru check + black)",
+        "message": "Update configs: RU white ready + verified black only",
         "content": base64.b64encode(content.encode()).decode(),
     }
     if sha:
@@ -405,17 +410,45 @@ def update_github_file(content):
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         xray_ok = ensure_xray()
-
         white_uris = fetch_many(WHITE_URLS)
         black_uris = fetch_many(BLACK_URLS)
 
         prev = get_prev_data()
         if not isinstance(prev, dict):
             prev = {}
+        cursor_white = int(prev.get("cursor_white", 0))
         cursor_black = int(prev.get("cursor_black", 0))
 
+        # 1. Белый список: берём готовые для РФ порцией по 4 (без проверки из США)
+        white_items = []
+        if white_uris:
+            w_batch = [white_uris[(cursor_white + i) % len(white_uris)] for i in range(min(4, len(white_uris)))]
+            new_cursor_white = (cursor_white + 4) % len(white_uris)
+            for u in w_batch:
+                parsed = parse_any(u)
+                if parsed:
+                    _, _, _, name = parsed
+                    white_items.append({
+                        "ping": None,
+                        "name": name,
+                        "uri": u,
+                        "verified": False,
+                        "category": "white"
+                    })
+        else:
+            new_cursor_white = 0
+
+        # 2. Чёрный список: проверяем порцией через Xray из США
+        batch_size = 36
+        if black_uris:
+            b_batch = [black_uris[(cursor_black + i) % len(black_uris)] for i in range(min(batch_size, len(black_uris)))]
+            new_cursor_black = (cursor_black + batch_size) % len(black_uris)
+        else:
+            b_batch = []
+            new_cursor_black = 0
+
         q_ports = queue.Queue()
-        for p in range(10810, 10820):
+        for p in range(10810, 10830):
             q_ports.put(p)
 
         def run_one(u):
@@ -430,91 +463,52 @@ class handler(BaseHTTPRequestHandler):
             finally:
                 q_ports.put(p)
 
-        # Проверяем белые списки через Xray (ya.ru первым)
-        white_results = []
-        if xray_ok and white_uris:
-            white_sample = white_uris[:10]
-            with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
-                for res in ex.map(run_one, white_sample):
-                    if res:
-                        white_results.append(res)
-
-        white_results.sort(key=lambda x: x["ping"])
-        white_items = []
-        for it in white_results[:4]:
-            it["category"] = "white"
-            white_items.append(it)
-
-        # Если Xray не смог проверить белые — сохраняем кандидатов
-        if not white_items and white_uris:
-            for u in white_uris[:4]:
-                parsed = parse_any(u)
-                if parsed:
-                    _, _, _, name = parsed
-                    white_items.append({
-                        "ping": None,
-                        "name": name,
-                        "uri": u,
-                        "verified": False,
-                        "category": "white"
-                    })
-
-        # Чёрные списки проверяем порцией
-        batch_size = 16
-        if black_uris:
-            b_batch = [black_uris[(cursor_black + i) % len(black_uris)] for i in range(min(batch_size, len(black_uris)))]
-            new_cursor_black = (cursor_black + batch_size) % len(black_uris)
-        else:
-            b_batch = []
-            new_cursor_black = 0
-
         black_results = []
         if xray_ok and b_batch:
-            with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=7) as ex:
                 for res in ex.map(run_one, b_batch):
                     if res:
                         black_results.append(res)
 
         black_results.sort(key=lambda x: x["ping"])
         black_items = []
-        for it in black_results[:4]:
+        for it in black_results[:6]:
             it["category"] = "black"
             black_items.append(it)
 
-        if not black_items and b_batch:
-            for u in b_batch[:3]:
-                parsed = parse_any(u)
-                if parsed:
-                    _, _, _, name = parsed
-                    black_items.append({
-                        "ping": None,
-                        "name": name,
-                        "uri": u,
-                        "verified": False,
-                        "category": "black"
-                    })
+        # Если в этой порции мёртвые — оставляем прошлые живые чёрные, а не мёртвых кандидатов
+        if not black_items:
+            prev_items = prev.get("items", []) if isinstance(prev, dict) else []
+            black_items = [x for x in prev_items if x.get("category") == "black" and x.get("verified")][:6]
 
-        items = white_items + black_items
+        # Убираем дубли по uri
+        seen = set()
+        items = []
+        for it in white_items + black_items:
+            u = it["uri"]
+            if u in seen:
+                continue
+            seen.add(u)
+            items.append(it)
 
         lines = []
         if white_items:
-            lines.append("🇷🇺 Белый список (проверено через ya.ru):")
+            lines.append("🇷🇺 Белый список (готовые для РФ):")
             for i, it in enumerate(white_items, 1):
-                ping_str = f"{it['ping']} ms" if it.get("ping") else "не проверен"
-                lines.append(f"{i}. [{ping_str}] {it['name']}\n{it['uri']}")
+                lines.append(f"{i}. {it['name']}\n{it['uri']}")
         if black_items:
-            lines.append("🌍 Чёрный список:")
+            lines.append("🌍 Чёрный список (проверены через Xray из США):")
             offset = len(white_items)
             for i, it in enumerate(black_items, offset + 1):
-                ping_str = f"{it['ping']} ms" if it.get("ping") else "не проверен"
-                lines.append(f"{i}. [{ping_str}] {it['name']}\n{it['uri']}")
+                lines.append(f"{i}. [{it['ping']} ms] {it['name']}\n{it['uri']}")
 
-        text = "\n\n".join(lines) if lines else "Конфиги не скачались."
+        text = "\n\n".join(lines) if lines else "Сейчас живых конфигов не найдено, попробуй позже."
 
         payload = json.dumps(
             {
                 "text": text,
                 "items": items,
+                "cursor_white": new_cursor_white,
                 "cursor_black": new_cursor_black
             },
             ensure_ascii=False,
@@ -526,8 +520,6 @@ class handler(BaseHTTPRequestHandler):
             "status": "ok",
             "xray_ok": xray_ok,
             "white_found": len(white_uris),
-            "white_checked": len(white_uris[:10]) if white_uris else 0,
-            "white_alive": len(white_results),
             "white_saved": len(white_items),
             "black_found": len(black_uris),
             "black_checked": len(b_batch),
