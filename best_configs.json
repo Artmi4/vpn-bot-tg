@@ -1,5 +1,11 @@
 {
-  "text": "Рабочих конфигов через Xray сейчас не найдено.",
-  "items": [],
+  "text": "1. [2929 ms] 🇺🇸 United States, Chicago | 🌐 | [BL]\nvmess://eyJhZGQiOiJjZi4wc20uY29tIiwiaWQiOiIwY2Y2ZDk3MC0zZjFkLTRhYWUtYTk4OS05MmE4Zjc2YWUzZGIiLCJwb3J0IjoiODAiLCJzY3kiOiJhdXRvIiwidiI6IjIiLCJuZXQiOiJ3cyIsImhvc3QiOiJ2bWVzcy5sYnc2NjYuZHBkbnMub3JnIiwicGF0aCI6Ii93cyIsInRscyI6Im5vbmUiLCJwcyI6IvCfh7rwn4e4IFVuaXRlZCBTdGF0ZXMsIENoaWNhZ28gfCDwn4yQIHwgW0JMXSIsImFpZCI6IjAiLCJ0eXBlIjoibm9uZSIsInNuaSI6IiIsImFscG4iOiIiLCJmcCI6IiJ9",
+  "items": [
+    {
+      "ping": 2929,
+      "name": "🇺🇸 United States, Chicago | 🌐 | [BL]",
+      "uri": "vmess://eyJhZGQiOiJjZi4wc20uY29tIiwiaWQiOiIwY2Y2ZDk3MC0zZjFkLTRhYWUtYTk4OS05MmE4Zjc2YWUzZGIiLCJwb3J0IjoiODAiLCJzY3kiOiJhdXRvIiwidiI6IjIiLCJuZXQiOiJ3cyIsImhvc3QiOiJ2bWVzcy5sYnc2NjYuZHBkbnMub3JnIiwicGF0aCI6Ii93cyIsInRscyI6Im5vbmUiLCJwcyI6IvCfh7rwn4e4IFVuaXRlZCBTdGF0ZXMsIENoaWNhZ28gfCDwn4yQIHwgW0JMXSIsImFpZCI6IjAiLCJ0eXBlIjoibm9uZSIsInNuaSI6IiIsImFscG4iOiIiLCJmcCI6IiJ9"
+    }
+  ],
   "cursor": 240
 }
