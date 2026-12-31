@@ -1,31 +1,31 @@
 {
-  "text": "🇷🇺 Белый список (готовые для РФ):\n\n1. VPN Server\nvless://bbc9327b-666a-42c2-b6df-0e41f4ca2322@37.233.80.106:443?security=tls&sni=us.node.aleque-cdn.net&alpn=h2%2Chttp%2F1.1&type=ws&host=us.node.aleque-cdn.net&path=%2Fentry%2Faleque%2Fus&fp=ios#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%5B%2ACIDR%5D\n\n2. VPN Server\nvless://bbc9327b-666a-42c2-b6df-0e41f4ca2322@37.233.80.106:443?security=tls&sni=us.node.aleque-cdn.net&alpn=h2%2Chttp%2F1.1&type=ws&host=us.node.aleque-cdn.net&path=%2Fentry%2Faleque%2Fus&fp=qq#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%5B%2ACIDR%5D\n\n3. VPN Server\nvless://bbc9327b-666a-42c2-b6df-0e41f4ca2322@37.233.80.106:443?security=tls&sni=us.node.aleque-cdn.net&alpn=h2%2Chttp%2F1.1&type=ws&host=us.node.aleque-cdn.net&path=%2Fentry%2Faleque%2Fus&fp=firefox#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%7C%20%5B%2ACIDR%5D\n\n4. VPN Server\nvless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=chrome#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK\n\n🌍 Чёрный список (проверены через Xray из США):\n\n5. [594 ms] 🇸🇬 Singapore, Eunos | [BL]\nvmess://eyJhZGQiOiIxOTUuMTMzLjEzNS4yMzgiLCJhaWQiOiIwIiwiaG9zdCI6IiIsImlkIjoiYjgzMTM4MWQtNjMyNC00ZDUzLWFkNGYtOGNkYTQ4YjMwODExIiwibmV0IjoidGNwIiwicGF0aCI6IiIsInBvcnQiOiIxMDA4NiIsInBzIjoi8J+HuPCfh6wgU2luZ2Fwb3JlLCBFdW5vcyB8IFtCTF0iLCJzbmkiOiIiLCJ0bHMiOiIiLCJ0eXBlIjoibm9uZSIsInYiOiIyIiwic2N5IjoiYXV0byIsImFscG4iOiIiLCJmcCI6IiJ9\n\n6. [1915 ms] 🇸🇬 Singapore, Eunos | [BL]\nvmess://eyJ2IjoiMiIsInBzIjoi8J+HuPCfh6wgU2luZ2Fwb3JlLCBFdW5vcyB8IFtCTF0iLCJhZGQiOiIxOTUuMTMzLjEzNS4yMzgiLCJwb3J0IjoiMTAwODYiLCJpZCI6ImI4MzEzODFkLTYzMjQtNGQ1My1hZDRmLThjZGE0OGIzMDgxMSIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0IjoidGNwIiwidHlwZSI6Im5vbmUiLCJwYXRoIjoiLyIsInRscyI6IiIsImhvc3QiOiIiLCJzbmkiOiIiLCJhbHBuIjoiIiwiZnAiOiIifQ==",
+  "text": "🇷🇺 Белый список (готовые для РФ):\n\n1. VPN Server\nvless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=firefox#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK\n\n2. VPN Server\nvless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=ios#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK\n\n3. VPN Server\nvless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=qq#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK\n\n4. VPN Server\nvless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=safari#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK\n\n🌍 Чёрный список (проверены через Xray из США):\n\n5. [594 ms] 🇸🇬 Singapore, Eunos | [BL]\nvmess://eyJhZGQiOiIxOTUuMTMzLjEzNS4yMzgiLCJhaWQiOiIwIiwiaG9zdCI6IiIsImlkIjoiYjgzMTM4MWQtNjMyNC00ZDUzLWFkNGYtOGNkYTQ4YjMwODExIiwibmV0IjoidGNwIiwicGF0aCI6IiIsInBvcnQiOiIxMDA4NiIsInBzIjoi8J+HuPCfh6wgU2luZ2Fwb3JlLCBFdW5vcyB8IFtCTF0iLCJzbmkiOiIiLCJ0bHMiOiIiLCJ0eXBlIjoibm9uZSIsInYiOiIyIiwic2N5IjoiYXV0byIsImFscG4iOiIiLCJmcCI6IiJ9\n\n6. [1915 ms] 🇸🇬 Singapore, Eunos | [BL]\nvmess://eyJ2IjoiMiIsInBzIjoi8J+HuPCfh6wgU2luZ2Fwb3JlLCBFdW5vcyB8IFtCTF0iLCJhZGQiOiIxOTUuMTMzLjEzNS4yMzgiLCJwb3J0IjoiMTAwODYiLCJpZCI6ImI4MzEzODFkLTYzMjQtNGQ1My1hZDRmLThjZGE0OGIzMDgxMSIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0IjoidGNwIiwidHlwZSI6Im5vbmUiLCJwYXRoIjoiLyIsInRscyI6IiIsImhvc3QiOiIiLCJzbmkiOiIiLCJhbHBuIjoiIiwiZnAiOiIifQ==",
   "items": [
     {
       "ping": null,
       "name": "VPN Server",
-      "uri": "vless://bbc9327b-666a-42c2-b6df-0e41f4ca2322@37.233.80.106:443?security=tls&sni=us.node.aleque-cdn.net&alpn=h2%2Chttp%2F1.1&type=ws&host=us.node.aleque-cdn.net&path=%2Fentry%2Faleque%2Fus&fp=ios#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%5B%2ACIDR%5D",
+      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=firefox#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK",
       "verified": false,
       "category": "white"
     },
     {
       "ping": null,
       "name": "VPN Server",
-      "uri": "vless://bbc9327b-666a-42c2-b6df-0e41f4ca2322@37.233.80.106:443?security=tls&sni=us.node.aleque-cdn.net&alpn=h2%2Chttp%2F1.1&type=ws&host=us.node.aleque-cdn.net&path=%2Fentry%2Faleque%2Fus&fp=qq#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%5B%2ACIDR%5D",
+      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=ios#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK",
       "verified": false,
       "category": "white"
     },
     {
       "ping": null,
       "name": "VPN Server",
-      "uri": "vless://bbc9327b-666a-42c2-b6df-0e41f4ca2322@37.233.80.106:443?security=tls&sni=us.node.aleque-cdn.net&alpn=h2%2Chttp%2F1.1&type=ws&host=us.node.aleque-cdn.net&path=%2Fentry%2Faleque%2Fus&fp=firefox#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%7C%20%5B%2ACIDR%5D",
+      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=qq#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK",
       "verified": false,
       "category": "white"
     },
     {
       "ping": null,
       "name": "VPN Server",
-      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=chrome#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK",
+      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=safari#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK",
       "verified": false,
       "category": "white"
     },
@@ -46,96 +46,96 @@
   ],
   "rejected": [
     {
-      "name": "🇩🇪 Germany | 🌐 | [BL]",
-      "uri": "vless://81c00a21-0f6f-4de0-949c-2a119f7f1635@13.33.53.42:443?type=ws&security=tls&sni=wet.edgesim.site&fp=firefox&alpn=http%2F1.1&host=wet.edgesim.site&path=%2F&encryption=none&allowInsecure=0&insecure=0#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇱🇺 Luxembourg, Bissen | [BL]",
+      "uri": "vless://538193f3-8f09-483f-9a0c-4ee2b2af9d0e@188.114.99.0:443?type=ws&security=tls&sni=abibas.nl.eu.org&alpn=http%2F1.1&host=abibas.nl.eu.org&path=%2Fl33tLhx0SFASG4l9FERJ1g&fp=firefox#%F0%9F%87%B1%F0%9F%87%BA%20Luxembourg%2C%20Bissen%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇩🇪 Germany | 🌐 | [BL]",
-      "uri": "vless://81c00a21-0f6f-4de0-949c-2a119f7f1635@13.33.53.47:443?type=ws&security=tls&sni=wet.edgesim.site&fp=chrome&alpn=http%2F1.1&host=wet.edgesim.site&path=%2F&encryption=none&allowInsecure=0&insecure=0#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇱🇺 Luxembourg, Bissen | [BL]",
+      "uri": "vless://538193f3-8f09-483f-9a0c-4ee2b2af9d0e@188.114.99.0:443?type=ws&security=tls&sni=abibas.nl.eu.org&fp=chrome&alpn=http%2F1.1&host=abibas.nl.eu.org&path=%2Fl33tLhx0SFASG4l9FERJ1g#%F0%9F%87%B1%F0%9F%87%BA%20Luxembourg%2C%20Bissen%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇩🇪 Germany | 🌐 | [BL]",
-      "uri": "vless://81c00a21-0f6f-4de0-949c-2a119f7f1635@13.33.53.47:443?type=ws&security=tls&sni=wet.edgesim.site&fp=firefox&alpn=http%2F1.1&host=wet.edgesim.site&path=%2F&encryption=none&allowInsecure=0&insecure=0#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇱🇺 Luxembourg, Bissen | [BL]",
+      "uri": "vless://538193f3-8f09-483f-9a0c-4ee2b2af9d0e@188.114.99.137:443?type=ws&security=tls&sni=abibas.nl.eu.org&fp=chrome&host=abibas.nl.eu.org&path=%2Fl33tLhx0SFASG4l9FERJ1g#%F0%9F%87%B1%F0%9F%87%BA%20Luxembourg%2C%20Bissen%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇩🇪 Germany | 🌐 | [BL]",
-      "uri": "vless://81c00a21-0f6f-4de0-949c-2a119f7f1635@13.33.53.50:443?type=ws&security=tls&sni=wet.edgesim.site&alpn=http%2F1.1&host=wet.edgesim.site&path=%2F&encryption=none&allowInsecure=0&insecure=0&fp=android#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇵🇱 Poland, Warsaw | [BL]",
+      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@plcdn-a1.msemse.ru:443?&security=reality&flow=xtls-rprx-vision&pbk=0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA&sid=58b281371fb21d07&fp=firefox&sni=plcdn-a1.msemse.ru&type=tcp&headerType=none&host=plcdn-a1.msemse.ru&path=%2F#%F0%9F%87%B5%F0%9F%87%B1%20Poland%2C%20Warsaw%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇩🇪 Germany | 🌐 | [BL]",
-      "uri": "vless://81c00a21-0f6f-4de0-949c-2a119f7f1635@13.33.53.50:443?type=ws&security=tls&sni=wet.edgesim.site&fp=chrome&alpn=http%2F1.1&host=wet.edgesim.site&path=%2F&encryption=none&allowInsecure=0&insecure=0#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇵🇱 Poland, Warsaw | [BL]",
+      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@plcdn-a1.msemse.ru:443?encryption=none&security=reality&sni=plcdn-a1.msemse.ru&fp=random&flow=xtls-rprx-vision&pbk=0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA&sid=58b281371fb21d07#%F0%9F%87%B5%F0%9F%87%B1%20Poland%2C%20Warsaw%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇩🇪 Germany | 🌐 | [BL]",
-      "uri": "vless://81c00a21-0f6f-4de0-949c-2a119f7f1635@13.33.53.50:443?type=ws&security=tls&sni=wet.edgesim.site&fp=firefox&alpn=http%2F1.1&host=wet.edgesim.site&path=%2F&encryption=none&allowInsecure=0&insecure=0#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇵🇱 Poland, Warsaw | [BL]",
+      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@plcdn-a1.msemse.ru:443?encryption=none&type=tcp&security=reality&flow=xtls-rprx-vision&sni=plcdn-a1.msemse.ru&fp=firefox&pbk=0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA&sid=58b281371fb21d07#%F0%9F%87%B5%F0%9F%87%B1%20Poland%2C%20Warsaw%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇩🇪 Germany | 🌐 | [BL]",
-      "uri": "vless://81c00a21-0f6f-4de0-949c-2a119f7f1635@13.33.53.51:443?type=ws&security=tls&sni=wet.edgesim.site&fp=chrome&alpn=http%2F1.1&host=wet.edgesim.site&path=%2F&encryption=none&allowInsecure=0&insecure=0#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇸🇬 Singapore, Singapore (Outram) | 🌐 | [",
+      "uri": "vless://76fbf097-5e11-4d39-9cb5-838960308c98@news.zoom.us:2096?security=tls&sni=specialforces.asia&fp=chrome&type=ws&path=%2F&host=specialforces.asia#%F0%9F%87%B8%F0%9F%87%AC%20Singapore%2C%20Singapore%20%28Outram%29%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇩🇪 Germany | 🌐 | [BL]",
-      "uri": "vless://81c00a21-0f6f-4de0-949c-2a119f7f1635@13.33.53.51:443?type=ws&security=tls&sni=wet.edgesim.site&fp=firefox&alpn=http%2F1.1&host=wet.edgesim.site&path=%2F&encryption=none&allowInsecure=0&insecure=0#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇳🇱 The Netherlands, Amsterdam | [BL]",
+      "uri": "vless://f8d52ece-fad4-478d-875d-df6eed3befa7@r8.pythonmakemigreat.wiki:443?type=xhttp&security=reality&encryption=none&sni=cdn.study.golangwikito.cfd&path=%2F&fp=ios&pbk=QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI&mode=packet-up&extra=%7B%0A%20%20%22xPaddingBytes%22%3A%20%22100-500%22%2C%0A%20%20%22scMaxEachPostBytes%22%3A%20%22500000-1000000%22%2C%0A%20%20%22scMinPostsIntervalMs%22%3A%20%2220-40%22%2C%0A%20%20%22scMaxBufferedPosts%22%3A%2010%2C%0A%20%20%22xmux%22%3A%20%7B%0A%20%20%20%20%22maxConnections%22%3A%20%223%22%0A%20%20%7D%0A%7D#%F0%9F%87%B3%F0%9F%87%B1%20The%20Netherlands%2C%20Amsterdam%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇩🇪 Germany | 🌐 | [BL]",
-      "uri": "vless://telegram-chaNNEL-probabblynot@192.144.19.236:2083?alpn=http/1.1&encryption=none&fp=chrome&host=ovhgermany.fazelextremeisreal.com&path=/@probabblynot&security=tls&sni=Ovhgermany.faZeleXtremEisreaL.coM&type=ws#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇺🇸 United States | 🌐 | [BL]",
+      "uri": "vless://cf9b375b-0eff-4762-b312-1ed73c051940@172.67.136.139:2083?security=tls&sni=cf.meiqiu816.top&type=ws&path=%2Fcfws&host=cf.meiqiu816.top&packetEncoding=xudp&encryption=none&fp=edge#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇩🇪 Germany | 🌐 | [BL]",
-      "uri": "vless://telegram-chaNNEL-probabblynot@192.144.19.35:2083?alpn=http/1.1&encryption=none&fp=chrome&host=ovhgermany.fazelextremeisreal.com&path=/@probabblynot&security=tls&sni=Ovhgermany.faZeleXtremEisreaL.coM&type=ws#%F0%9F%87%A9%F0%9F%87%AA%20Germany%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇺🇸 United States | 🌐 | [BL]",
+      "uri": "vless://cf9b375b-0eff-4762-b312-1ed73c051940@cf.meiqiu816.top:2083?encryption=none&security=tls&sni=cf.meiqiu816.top&fp=chrome&type=ws&host=cf.meiqiu816.top&path=%2Fcfws#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇩🇪 Germany, Falkenstein | 🌐 | [BL]",
-      "uri": "vless://bd6c11e0-0233-4fb1-ba97-8d5f16d7155f@188.114.97.6:2083?security=tls&encryption=none&fp=chrome&type=ws&sni=site.check-looks.space&host=site.check-looks.space&alpn=http%2F1.1#%F0%9F%87%A9%F0%9F%87%AA%20Germany%2C%20Falkenstein%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇺🇸 United States | 🌐 | [BL]",
+      "uri": "vless://cf9b375b-0eff-4762-b312-1ed73c051940@cf.meiqiu816.top:2083?encryption=none&security=tls&sni=cf.meiqiu816.top&type=ws&host=cf.meiqiu816.top&path=%2Fcfws&fp=ios#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇩🇪 Germany, Falkenstein | 🌐 | [BL]",
-      "uri": "vless://bd6c11e0-0233-4fb1-ba97-8d5f16d7155f@188.114.97.6:2083?security=tls&encryption=none&fp=firefox&type=ws&sni=site.check-looks.space&host=site.check-looks.space&alpn=http%2F1.1#%F0%9F%87%A9%F0%9F%87%AA%20Germany%2C%20Falkenstein%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇺🇸 United States | 🌐 | [BL]",
+      "uri": "vless://cf9b375b-0eff-4762-b312-1ed73c051940@cf.meiqiu816.top:2083?path=%2Fcfws&security=tls&sni=cf.meiqiu816.top&type=ws&fp=ios#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇩🇪 Germany, Falkenstein | 🌐 | [BL]",
-      "uri": "vless://bd6c11e0-0233-4fb1-ba97-8d5f16d7155f@188.114.97.6:2083?security=tls&sni=site.check-looks.space&fp=&type=ws&path=/&host=site.check-looks.space&packetEncoding=xudp&encryption=none#%F0%9F%87%A9%F0%9F%87%AA%20Germany%2C%20Falkenstein%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇺🇸 United States | 🌐 | [BL]",
+      "uri": "vless://cf9b375b-0eff-4762-b312-1ed73c051940@cf.meiqiu816.top:2083?type=ws&path=%252Fcfws&host=cf.meiqiu816.top&security=tls&sni=cf.meiqiu816.top&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇩🇪 Germany, Falkenstein | 🌐 | [BL]",
-      "uri": "vless://bd6c11e0-0233-4fb1-ba97-8d5f16d7155f@188.114.97.6:2083?security=tls&sni=site.check-looks.space&fp=chrome&type=ws&host=site.check-looks.space&packetEncoding=xudp&encryption=none#%F0%9F%87%A9%F0%9F%87%AA%20Germany%2C%20Falkenstein%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇺🇸 United States, Las Vegas | [BL]",
+      "uri": "vless://b538377e-c372-414d-bd02-becfed21852f@92.113.151.201:443?encryption=none&security=tls&sni=shazam.wbciran.com&fp=firefox&type=ws&host=shazam.wbciran.com&path=%2FusiHjIz&insecure=0#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%2C%20Las%20Vegas%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇩🇪 Germany, Falkenstein | 🌐 | [BL]",
-      "uri": "vless://bd6c11e0-0233-4fb1-ba97-8d5f16d7155f@188.114.97.6:2083?security=tls&sni=site.check-looks.space&type=ws&host=site.check-looks.space&packetEncoding=xudp&encryption=none&fp=firefox#%F0%9F%87%A9%F0%9F%87%AA%20Germany%2C%20Falkenstein%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🇺🇸 United States, Chicago | 🌐 | [BL]",
+      "uri": "vmess://eyJ2IjoiMiIsInBzIjoi8J+HuvCfh7ggVW5pdGVkIFN0YXRlcywgQ2hpY2FnbyB8IPCfjJAgfCBbQkxdIiwiYWRkIjoiMTcyLjY2LjAuMSIsInBvcnQiOiI0NDMiLCJpZCI6IjBjZjZkOTcwLTNmMWQtNGFhZS1hOTg5LTkyYThmNzZhZTNkYiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsInRscyI6InRscyIsInNuaSI6InZtZXNzLmxidzY2Ni5kcGRucy5vcmciLCJwYXRoIjoiL3dzIiwiaG9zdCI6InZtZXNzLmxidzY2Ni5kcGRucy5vcmciLCJhbHBuIjoiIiwiZnAiOiIifQ?fp=firefox",
       "category": "black",
       "reason": "не прошёл Xray из США"
     }
   ],
-  "cursor_white": 6,
-  "cursor_black": 41
+  "cursor_white": 10,
+  "cursor_black": 77
 }
