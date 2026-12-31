@@ -1,31 +1,31 @@
 {
-  "text": "🇷🇺 Белый список (готовые для РФ):\n\n1. VPN Server\nvless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=firefox#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK\n\n2. VPN Server\nvless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=ios#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK\n\n3. VPN Server\nvless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=qq#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK\n\n4. VPN Server\nvless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=safari#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK\n\n🌍 Чёрный список (проверены через Xray из США):\n\n5. [594 ms] 🇸🇬 Singapore, Eunos | [BL]\nvmess://eyJhZGQiOiIxOTUuMTMzLjEzNS4yMzgiLCJhaWQiOiIwIiwiaG9zdCI6IiIsImlkIjoiYjgzMTM4MWQtNjMyNC00ZDUzLWFkNGYtOGNkYTQ4YjMwODExIiwibmV0IjoidGNwIiwicGF0aCI6IiIsInBvcnQiOiIxMDA4NiIsInBzIjoi8J+HuPCfh6wgU2luZ2Fwb3JlLCBFdW5vcyB8IFtCTF0iLCJzbmkiOiIiLCJ0bHMiOiIiLCJ0eXBlIjoibm9uZSIsInYiOiIyIiwic2N5IjoiYXV0byIsImFscG4iOiIiLCJmcCI6IiJ9\n\n6. [1915 ms] 🇸🇬 Singapore, Eunos | [BL]\nvmess://eyJ2IjoiMiIsInBzIjoi8J+HuPCfh6wgU2luZ2Fwb3JlLCBFdW5vcyB8IFtCTF0iLCJhZGQiOiIxOTUuMTMzLjEzNS4yMzgiLCJwb3J0IjoiMTAwODYiLCJpZCI6ImI4MzEzODFkLTYzMjQtNGQ1My1hZDRmLThjZGE0OGIzMDgxMSIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0IjoidGNwIiwidHlwZSI6Im5vbmUiLCJwYXRoIjoiLyIsInRscyI6IiIsImhvc3QiOiIiLCJzbmkiOiIiLCJhbHBuIjoiIiwiZnAiOiIifQ==",
+  "text": "🇷🇺 Белый список (готовые для РФ):\n\n1. VPN Server\nvless://42c9a9fb-e628-4c33-804a-f97cb022fd80@95.163.211.245:80?type=ws#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%87%B9%F0%9F%87%B7%20%5B%2ACIDR%5D%20VK\n\n2. VPN Server\nvless://bbc9327b-666a-42c2-b6df-0e41f4ca2322@37.233.80.106:443?security=tls&sni=us.node.aleque-cdn.net&alpn=h2%2Chttp%2F1.1&type=ws&host=us.node.aleque-cdn.net&path=%2Fentry%2Faleque%2Fus&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%5B%2ACIDR%5D\n\n3. VPN Server\nvless://bbc9327b-666a-42c2-b6df-0e41f4ca2322@37.233.80.106:443?security=tls&sni=us.node.aleque-cdn.net&alpn=h2%2Chttp%2F1.1&type=ws&host=us.node.aleque-cdn.net&path=%2Fentry%2Faleque%2Fus&fp=edge#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%5B%2ACIDR%5D\n\n4. VPN Server\nvless://bbc9327b-666a-42c2-b6df-0e41f4ca2322@37.233.80.106:443?security=tls&sni=us.node.aleque-cdn.net&alpn=h2%2Chttp%2F1.1&type=ws&host=us.node.aleque-cdn.net&path=%2Fentry%2Faleque%2Fus&fp=ios#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%5B%2ACIDR%5D\n\n🌍 Чёрный список (проверены через Xray из США):\n\n5. [594 ms] 🇸🇬 Singapore, Eunos | [BL]\nvmess://eyJhZGQiOiIxOTUuMTMzLjEzNS4yMzgiLCJhaWQiOiIwIiwiaG9zdCI6IiIsImlkIjoiYjgzMTM4MWQtNjMyNC00ZDUzLWFkNGYtOGNkYTQ4YjMwODExIiwibmV0IjoidGNwIiwicGF0aCI6IiIsInBvcnQiOiIxMDA4NiIsInBzIjoi8J+HuPCfh6wgU2luZ2Fwb3JlLCBFdW5vcyB8IFtCTF0iLCJzbmkiOiIiLCJ0bHMiOiIiLCJ0eXBlIjoibm9uZSIsInYiOiIyIiwic2N5IjoiYXV0byIsImFscG4iOiIiLCJmcCI6IiJ9\n\n6. [1915 ms] 🇸🇬 Singapore, Eunos | [BL]\nvmess://eyJ2IjoiMiIsInBzIjoi8J+HuPCfh6wgU2luZ2Fwb3JlLCBFdW5vcyB8IFtCTF0iLCJhZGQiOiIxOTUuMTMzLjEzNS4yMzgiLCJwb3J0IjoiMTAwODYiLCJpZCI6ImI4MzEzODFkLTYzMjQtNGQ1My1hZDRmLThjZGE0OGIzMDgxMSIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0IjoidGNwIiwidHlwZSI6Im5vbmUiLCJwYXRoIjoiLyIsInRscyI6IiIsImhvc3QiOiIiLCJzbmkiOiIiLCJhbHBuIjoiIiwiZnAiOiIifQ==",
   "items": [
     {
       "ping": null,
       "name": "VPN Server",
-      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=firefox#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK",
+      "uri": "vless://42c9a9fb-e628-4c33-804a-f97cb022fd80@95.163.211.245:80?type=ws#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%87%B9%F0%9F%87%B7%20%5B%2ACIDR%5D%20VK",
       "verified": false,
       "category": "white"
     },
     {
       "ping": null,
       "name": "VPN Server",
-      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=ios#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK",
+      "uri": "vless://bbc9327b-666a-42c2-b6df-0e41f4ca2322@37.233.80.106:443?security=tls&sni=us.node.aleque-cdn.net&alpn=h2%2Chttp%2F1.1&type=ws&host=us.node.aleque-cdn.net&path=%2Fentry%2Faleque%2Fus&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%5B%2ACIDR%5D",
       "verified": false,
       "category": "white"
     },
     {
       "ping": null,
       "name": "VPN Server",
-      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=qq#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK",
+      "uri": "vless://bbc9327b-666a-42c2-b6df-0e41f4ca2322@37.233.80.106:443?security=tls&sni=us.node.aleque-cdn.net&alpn=h2%2Chttp%2F1.1&type=ws&host=us.node.aleque-cdn.net&path=%2Fentry%2Faleque%2Fus&fp=edge#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%5B%2ACIDR%5D",
       "verified": false,
       "category": "white"
     },
     {
       "ping": null,
       "name": "VPN Server",
-      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@185.86.147.85:9443?type=raw&security=reality&flow=xtls-rprx-vision&pbk=hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc&sid=a72e90b4&sni=smotrim.ru&fp=safari#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%87%B5%F0%9F%87%B1%20%7C%20%5B%2ACIDR%5D%20VK",
+      "uri": "vless://bbc9327b-666a-42c2-b6df-0e41f4ca2322@37.233.80.106:443?security=tls&sni=us.node.aleque-cdn.net&alpn=h2%2Chttp%2F1.1&type=ws&host=us.node.aleque-cdn.net&path=%2Fentry%2Faleque%2Fus&fp=ios#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%5B%2ACIDR%5D",
       "verified": false,
       "category": "white"
     },
@@ -46,96 +46,96 @@
   ],
   "rejected": [
     {
-      "name": "🇱🇺 Luxembourg, Bissen | [BL]",
-      "uri": "vless://538193f3-8f09-483f-9a0c-4ee2b2af9d0e@188.114.99.0:443?type=ws&security=tls&sni=abibas.nl.eu.org&alpn=http%2F1.1&host=abibas.nl.eu.org&path=%2Fl33tLhx0SFASG4l9FERJ1g&fp=firefox#%F0%9F%87%B1%F0%9F%87%BA%20Luxembourg%2C%20Bissen%20%7C%20%5BBL%5D",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://56e4896e-90a9-4fe0-8480-90d3d68b9928@104.19.56.112:443?alpn=http%2F1.1&fp=chrome&host=go.iranfree.de5.net&path=%2F&security=tls&sni=go.iranfree.de5.net&type=ws#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇱🇺 Luxembourg, Bissen | [BL]",
-      "uri": "vless://538193f3-8f09-483f-9a0c-4ee2b2af9d0e@188.114.99.0:443?type=ws&security=tls&sni=abibas.nl.eu.org&fp=chrome&alpn=http%2F1.1&host=abibas.nl.eu.org&path=%2Fl33tLhx0SFASG4l9FERJ1g#%F0%9F%87%B1%F0%9F%87%BA%20Luxembourg%2C%20Bissen%20%7C%20%5BBL%5D",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://56e4896e-90a9-4fe0-8480-90d3d68b9928@104.19.56.112:8443?security=tls&sni=go.iranfree.de5.net&fp=chrome&type=ws&host=go.iranfree.de5.net&path=%2Ffp%3Dchrome#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇱🇺 Luxembourg, Bissen | [BL]",
-      "uri": "vless://538193f3-8f09-483f-9a0c-4ee2b2af9d0e@188.114.99.137:443?type=ws&security=tls&sni=abibas.nl.eu.org&fp=chrome&host=abibas.nl.eu.org&path=%2Fl33tLhx0SFASG4l9FERJ1g#%F0%9F%87%B1%F0%9F%87%BA%20Luxembourg%2C%20Bissen%20%7C%20%5BBL%5D",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://56e4896e-90a9-4fe0-8480-90d3d68b9928@8.35.211.114:2053?fp=edge&host=go.iranfree.de5.net&path=%2Ffp%3Dchrome&security=tls&sni=go.iranfree.de5.net&type=ws#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇵🇱 Poland, Warsaw | [BL]",
-      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@plcdn-a1.msemse.ru:443?&security=reality&flow=xtls-rprx-vision&pbk=0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA&sid=58b281371fb21d07&fp=firefox&sni=plcdn-a1.msemse.ru&type=tcp&headerType=none&host=plcdn-a1.msemse.ru&path=%2F#%F0%9F%87%B5%F0%9F%87%B1%20Poland%2C%20Warsaw%20%7C%20%5BBL%5D",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://56e4896e-90a9-4fe0-8480-90d3d68b9928@8.35.211.87:2096?sni=go.iranfree.de5.net&type=ws&host=go.iranfree.de5.net&path=/fp=firefox&security=tls#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇵🇱 Poland, Warsaw | [BL]",
-      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@plcdn-a1.msemse.ru:443?encryption=none&security=reality&sni=plcdn-a1.msemse.ru&fp=random&flow=xtls-rprx-vision&pbk=0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA&sid=58b281371fb21d07#%F0%9F%87%B5%F0%9F%87%B1%20Poland%2C%20Warsaw%20%7C%20%5BBL%5D",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://56e4896e-90a9-4fe0-8480-90d3d68b9928@8.35.211.87:443?encryption=none&security=tls&sni=go.iranfree.de5.net&fp=chrome&type=ws&path=%2F&host=go.iranfree.de5.net#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇵🇱 Poland, Warsaw | [BL]",
-      "uri": "vless://06285b43-b428-4512-9e49-715154406d4a@plcdn-a1.msemse.ru:443?encryption=none&type=tcp&security=reality&flow=xtls-rprx-vision&sni=plcdn-a1.msemse.ru&fp=firefox&pbk=0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA&sid=58b281371fb21d07#%F0%9F%87%B5%F0%9F%87%B1%20Poland%2C%20Warsaw%20%7C%20%5BBL%5D",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://5b716e51-489e-4e97-b5c8-dd10803eff93@104.18.33.45:443?fp=chrome&host=snc9ne2f7zclhn5uzth7hcfgsrnympmmrnej7w2uzdjtsyt2fssssssssssssss.n0xp4ed8mc.workers.dev&path=Telegram+channel+%3A+%40pandavpntc&security=tls&sni=snc9ne2f7zclhn5uzth7hcfgsrnympmmrnej7w2uzdjtsyt2fssssssssssssss.n0xp4ed8mc.workers.dev&type=ws#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇸🇬 Singapore, Singapore (Outram) | 🌐 | [",
-      "uri": "vless://76fbf097-5e11-4d39-9cb5-838960308c98@news.zoom.us:2096?security=tls&sni=specialforces.asia&fp=chrome&type=ws&path=%2F&host=specialforces.asia#%F0%9F%87%B8%F0%9F%87%AC%20Singapore%2C%20Singapore%20%28Outram%29%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://5b716e51-489e-4e97-b5c8-dd10803eff93@188.114.96.3:443?host=snc9ne2f7zclhn5uzth7hcfgsrnympmmrnej7w2uzdjtsyt2fssssssssssssss.n0xp4ed8mc.workers.dev&path=%2FTelegram%2Bchannel%2B%3A%2B%40pandavpntc&security=tls&sni=snc9ne2f7zclhn5uzth7hcfgsrnympmmrnej7w2uzdjtsyt2fssssssssssssss.n0xp4ed8mc.workers.dev&type=ws#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇳🇱 The Netherlands, Amsterdam | [BL]",
-      "uri": "vless://f8d52ece-fad4-478d-875d-df6eed3befa7@r8.pythonmakemigreat.wiki:443?type=xhttp&security=reality&encryption=none&sni=cdn.study.golangwikito.cfd&path=%2F&fp=ios&pbk=QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI&mode=packet-up&extra=%7B%0A%20%20%22xPaddingBytes%22%3A%20%22100-500%22%2C%0A%20%20%22scMaxEachPostBytes%22%3A%20%22500000-1000000%22%2C%0A%20%20%22scMinPostsIntervalMs%22%3A%20%2220-40%22%2C%0A%20%20%22scMaxBufferedPosts%22%3A%2010%2C%0A%20%20%22xmux%22%3A%20%7B%0A%20%20%20%20%22maxConnections%22%3A%20%223%22%0A%20%20%7D%0A%7D#%F0%9F%87%B3%F0%9F%87%B1%20The%20Netherlands%2C%20Amsterdam%20%7C%20%5BBL%5D",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://5c9e3f77-5bde-4732-af3c-6a5d3ecee37a@104.21.93.170:443?&security=tls&fp=chrome&sni=worker3.wewotes286.workers.dev&type=ws&headerType=none&host=worker3.wewotes286.workers.dev&path=%2F#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇺🇸 United States | 🌐 | [BL]",
-      "uri": "vless://cf9b375b-0eff-4762-b312-1ed73c051940@172.67.136.139:2083?security=tls&sni=cf.meiqiu816.top&type=ws&path=%2Fcfws&host=cf.meiqiu816.top&packetEncoding=xudp&encryption=none&fp=edge#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://5d7b401c-78fa-4254-872e-6d42bf7e75ec@104.17.22.231:443?encryption=none&security=tls&sni=v1n3.11676767.xyz&type=ws&host=v1n3.11676767.xyz&path=%2Fgo.php%2Fproducts#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇺🇸 United States | 🌐 | [BL]",
-      "uri": "vless://cf9b375b-0eff-4762-b312-1ed73c051940@cf.meiqiu816.top:2083?encryption=none&security=tls&sni=cf.meiqiu816.top&fp=chrome&type=ws&host=cf.meiqiu816.top&path=%2Fcfws#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://5d7b401c-78fa-4254-872e-6d42bf7e75ec@162.159.130.234:443?host=vp5.1145678.xyz&path=%2Fservicefp&security=tls&sni=vp5.1145678.xyz&type=ws#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇺🇸 United States | 🌐 | [BL]",
-      "uri": "vless://cf9b375b-0eff-4762-b312-1ed73c051940@cf.meiqiu816.top:2083?encryption=none&security=tls&sni=cf.meiqiu816.top&type=ws&host=cf.meiqiu816.top&path=%2Fcfws&fp=ios#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://5d7b401c-78fa-4254-872e-6d42bf7e75ec@172.66.0.118:443?encryption=none&security=tls&sni=v2n5.11676767.xyz&fp=chrome&insecure=0&allowInsecure=0&type=ws&host=v2n5.11676767.xyz&path=%2Fdoujin%2Fchannels%2Fcb#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇺🇸 United States | 🌐 | [BL]",
-      "uri": "vless://cf9b375b-0eff-4762-b312-1ed73c051940@cf.meiqiu816.top:2083?path=%2Fcfws&security=tls&sni=cf.meiqiu816.top&type=ws&fp=ios#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://5d7b401c-78fa-4254-872e-6d42bf7e75ec@saas.sin.fan:2083?encryption=none&security=tls&sni=vp25.1145678.xyz&fp=firefox&type=ws&host=vp25.1145678.xyz&path=%2Fcomics%2Fads%2Fthreadfp%3Dchrome#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇺🇸 United States | 🌐 | [BL]",
-      "uri": "vless://cf9b375b-0eff-4762-b312-1ed73c051940@cf.meiqiu816.top:2083?type=ws&path=%252Fcfws&host=cf.meiqiu816.top&security=tls&sni=cf.meiqiu816.top&fp=chrome#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://5d7b401c-78fa-4254-872e-6d42bf7e75ec@saas.sin.fan:2083?host=vp25.1145678.xyz&path=%2Fcomics%2Fads%2Fthreadfp%3Dchrome&security=tls&sni=vp25.1145678.xyz&type=ws&fp=edge#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇺🇸 United States, Las Vegas | [BL]",
-      "uri": "vless://b538377e-c372-414d-bd02-becfed21852f@92.113.151.201:443?encryption=none&security=tls&sni=shazam.wbciran.com&fp=firefox&type=ws&host=shazam.wbciran.com&path=%2FusiHjIz&insecure=0#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%2C%20Las%20Vegas%20%7C%20%5BBL%5D",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://5d7b401c-78fa-4254-872e-6d42bf7e75ec@saas.sin.fan:2083?type=ws&path=%252Fcomics%252Fads%252Fthread&host=vp25.1145678.xyz&security=tls&sni=vp25.1145678.xyz&fp=chrome#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     },
     {
-      "name": "🇺🇸 United States, Chicago | 🌐 | [BL]",
-      "uri": "vmess://eyJ2IjoiMiIsInBzIjoi8J+HuvCfh7ggVW5pdGVkIFN0YXRlcywgQ2hpY2FnbyB8IPCfjJAgfCBbQkxdIiwiYWRkIjoiMTcyLjY2LjAuMSIsInBvcnQiOiI0NDMiLCJpZCI6IjBjZjZkOTcwLTNmMWQtNGFhZS1hOTg5LTkyYThmNzZhZTNkYiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsInRscyI6InRscyIsInNuaSI6InZtZXNzLmxidzY2Ni5kcGRucy5vcmciLCJwYXRoIjoiL3dzIiwiaG9zdCI6InZtZXNzLmxidzY2Ni5kcGRucy5vcmciLCJhbHBuIjoiIiwiZnAiOiIifQ?fp=firefox",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "uri": "vless://5d7b401c-78fa-4254-872e-6d42bf7e75ec@saas.sin.fan:443?host=vp22.1145678.xyz&path=%2Fm%2Fclub%2Fseasons&security=tls&sni=vp22.1145678.xyz&type=ws&fp=safari#%F0%9F%8C%90%20Anycast-IP%20%7C%20%F0%9F%87%A8%F0%9F%87%A6%20%F0%9F%87%AB%F0%9F%87%AE%20%7C%20%5BBL%5D",
       "category": "black",
       "reason": "не прошёл Xray из США"
     }
   ],
-  "cursor_white": 10,
-  "cursor_black": 77
+  "cursor_white": 3,
+  "cursor_black": 113
 }
